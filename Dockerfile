@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 
-# Instala dependências do sistema para o Playwright
+# Instala dependências do sistema
 RUN apt-get update && apt-get install -y \
     wget \
     gnupg \
@@ -26,12 +26,14 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-COPY requiriments.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-RUN playwright install chromium
-RUN playwright install-deps
+# 👇 copia TUDO (resolve seu bug de contexto)
+COPY . .
 
-COPY app.py .
+# instala deps python
+RUN pip install --no-cache-dir -r requirements.txt
+
+# instala playwright
+RUN playwright install chromium
 
 ENV PORT=8080
 EXPOSE 8080
