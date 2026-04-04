@@ -1,6 +1,5 @@
 FROM python:3.11-slim
 
-# Instala dependências do sistema
 RUN apt-get update && apt-get install -y \
     wget \
     gnupg \
@@ -26,16 +25,14 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-# 👇 copia TUDO (resolve seu bug de contexto)
-COPY . .
+COPY requirements.txt .
 
-# instala deps python
 RUN pip install --no-cache-dir -r requirements.txt
-
-# instala playwright
 RUN playwright install chromium
+
+COPY . .
 
 ENV PORT=8080
 EXPOSE 8080
 
-CMD ["python", "app.py"]
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]
